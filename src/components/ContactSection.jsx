@@ -314,7 +314,6 @@ export default function ContactSection() {
                     sx={{
                       mt: 1,
                       px: 3,
-                      py: 1.25,
                       borderRadius: "10px",
                       fontWeight: 700,
                       fontSize: "16px",

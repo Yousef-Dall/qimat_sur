@@ -74,7 +74,7 @@ export default function Carousel({
       component="section"
       id="gallery"
       dir={isAr ? "rtl" : "ltr"}
-      sx={{ py: { xs: 4, md: 5 } }}
+      sx={{ py: { xs: 0, md: 0 } }}
     >
       <Container maxWidth="lg">
         <MotionTypography

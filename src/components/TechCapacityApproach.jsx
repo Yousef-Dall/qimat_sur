@@ -57,7 +57,7 @@ export default function TechCapacityApproach() {
   };
 
   return (
-    <Box component="section" id="tca" dir={isAr ? "rtl" : "ltr"} sx={{ color: "#fff", py: 3 }}>
+    <Box component="section" id="tca" dir={isAr ? "rtl" : "ltr"} sx={{ color: "#fff"}}>
       <Container maxWidth={false} sx={{ maxWidth: 1100, mx: "auto", px: 2 }}>
         <MBox
           variants={ruleVariant}
@@ -102,48 +102,55 @@ export default function TechCapacityApproach() {
             "@media (max-width:980px)": { gridTemplateColumns: "1fr" },
           }}
         >
-          {cap.map((c) => (
-            <MBox
-              key={c.id}
-              variants={itemVariant}
-              whileHover={reduce ? {} : { y: -4, transition: { duration: 0.18 } }}
-              sx={{ display: "grid", gap: "10px", justifyItems: "center" }}
-            >
-              <Box
-                sx={{
-                  width: "100%",
-                  aspectRatio: "16 / 9",
-                  borderRadius: "10px",
-                  overflow: "hidden",
-                  display: "grid",
-                  placeItems: "center",
-                  border: "1px solid rgba(255,255,255,.12)",
-                  transition: "all .3s ease",
-                  "&:hover": {
-                    background: "rgba(255,255,255,.10)",
-                    boxShadow: "0 14px 28px rgba(0,0,0,.32)",
-                    transform: "translateY(-4px)",
-                  },
-                }}
-              >
-                {CAPACITY_IMG[c.id] ? (
-                  <Box
-                    component="img"
-                    src={CAPACITY_IMG[c.id]}
-                    alt={c.alt || ""}
-                    loading="lazy"
-                    sx={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }}
-                  />
-                ) : (
-                  <Box sx={{ width: "100%", height: "100%", background: "rgba(255,255,255,.2)" }} />
-                )}
-              </Box>
+        {cap.map((c, i) => (
+  <Box key={c.id} sx={{ display: "grid", gap: "10px", justifyItems: "center" }}>
+    <Box
+      sx={{
+        width: "100%",
+        aspectRatio: "16 / 9",
+        borderRadius: "10px",
+        overflow: "hidden",
+        display: "grid",
+        placeItems: "center",
+        border: "1px solid rgba(255,255,255,.12)",
+        transition: "all .3s ease",
+        "&:hover": {
+          background: "rgba(255,255,255,.10)",
+          boxShadow: "0 14px 28px rgba(0,0,0,.32)",
+          transform: "translateY(-4px)",
+        },
+      }}
+    >
+      {CAPACITY_IMG[c.id] ? (
+        <Box
+          component="img"
+          src={CAPACITY_IMG[c.id]}
+          alt={c.alt || ""}
+          loading="lazy"
+          sx={{
+            width: "100%",
+            height: i === 1 ? "75%" : "100%",
+            display: "block",
+            objectFit: "cover",
+          }}
+        />
+      ) : (
+        <Box
+          sx={{
+            width: "100%",
+            height: i === 1 ? "75%" : "100%",
+            background: "rgba(255,255,255,.2)",
+          }}
+        />
+      )}
+    </Box>
 
-              <Typography sx={{ fontSize: 16, lineHeight: 1.35, textAlign: "center" }}>
-                {c.caption}
-              </Typography>
-            </MBox>
-          ))}
+    <Typography sx={{ fontSize: 16, lineHeight: 1.35, textAlign: "center" }}>
+      {c.caption}
+    </Typography>
+  </Box>
+))}
+
         </MBox>
 
         <MBox

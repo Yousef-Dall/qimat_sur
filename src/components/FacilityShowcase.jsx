@@ -1,14 +1,19 @@
+// src/components/FacilityShowcase.jsx
 import React from "react";
 import { Box, Typography, Container, Card } from "@mui/material";
 import { useI18n } from "../i18n/I18nProvider";
 import facilityImg from "../assets/qsmt-facility.jpg";
+import certificateImg from "../assets/cirtificate.jpg"; // <- new image
 
 import { motion } from "framer-motion";
 const MotionBox = motion(Box);
 const MotionCard = motion(Card);
 const MotionTypography = motion(Typography);
 
-export default function FacilityShowcase({ src = facilityImg }) {
+export default function FacilityShowcase({
+  src = facilityImg,
+  certSrc = certificateImg,
+}) {
   const { t } = useI18n();
 
   const fadeUp = {
@@ -16,9 +21,25 @@ export default function FacilityShowcase({ src = facilityImg }) {
     show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
   };
 
+  const items = [
+    {
+      key: "facility",
+      src,
+      alt: t("facility.alt", "QSMT workshop frontage with signage"),
+      delay: 0,
+    },
+    {
+      key: "certificate",
+      src: certSrc,
+      alt: t("facility.certificate_alt", "QSMT certifications"),
+      delay: 0.08,
+    },
+  ];
+
   return (
-    <Box component="section" aria-labelledby="facility-title" sx={{ py: 6 }}>
+    <Box component="section" aria-labelledby="facility-title">
       <Container maxWidth="lg" disableGutters>
+        {/* top rule */}
         <MotionBox
           initial={{ opacity: 0, scaleX: 0.2 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
@@ -35,6 +56,7 @@ export default function FacilityShowcase({ src = facilityImg }) {
           }}
         />
 
+        {/* heading */}
         <MotionTypography
           id="facility-title"
           component="h2"
@@ -54,38 +76,58 @@ export default function FacilityShowcase({ src = facilityImg }) {
           {t("facility.title", "Our Facility")}
         </MotionTypography>
 
-        <Box sx={{ display: "flex", justifyContent: "center" }}>
-          <MotionCard
-            component="figure"
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            whileHover={{ y: -8 }}
-            sx={{
-              m: 0,
-              mx: "auto",
-              width: { xs: "96%", sm: "90%", md: "80%" },
-              maxWidth: 1200,
-              borderRadius: "20px",
-              overflow: "hidden",
-              background: "rgba(255,255,255,.1)",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255,255,255,.2)",
-              boxShadow: "0 20px 60px rgba(0,0,0,.3)",
-            }}
-          >
-            <MotionBox
-              component="img"
-              src={src}
-              alt={t("facility.alt", "QSMT workshop frontage with signage")}
-              loading="lazy"
-              initial={{ scale: 1.02 }}
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 120, damping: 18 }}
-              style={{ display: "block", width: "100%", height: "auto", objectFit: "cover" }}
-            />
-          </MotionCard>
+        {/* grid of cards: stacked on mobile, 2-up on md+ */}
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+            gap: { xs: 2.5, md: 3 },
+            justifyItems: "center",
+          }}
+        >
+          {items.map((it) => (
+            <MotionCard
+              key={it.key}
+              component="figure"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
+              transition={{ duration: 0.5, ease: "easeOut", delay: it.delay }}
+              whileHover={{ y: -8 }}
+              sx={{
+                m: 0,
+                width: { xs: "96%", sm: "92%", md: "100%" },
+                maxWidth: 1200,
+                borderRadius: "20px",
+                overflow: "hidden",
+                background: "rgba(255,255,255,.1)",
+                backdropFilter: "blur(10px)",
+                border: "1px solid rgba(255,255,255,.2)",
+                boxShadow: "0 20px 60px rgba(0,0,0,.3)",
+              }}
+            >
+              {/* keep a stable aspect for smooth resize */}
+              <Box sx={{ position: "relative", width: "100%", aspectRatio: "7/5" }}>
+                <MotionBox
+                  component="img"
+                  src={it.src}
+                  alt={it.alt}
+                  loading="lazy"
+                  initial={{ scale: 1.02 }}
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: "spring", stiffness: 120, damping: 18 }}
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                  }}
+                />
+              </Box>
+            </MotionCard>
+          ))}
         </Box>
       </Container>
     </Box>

@@ -27,33 +27,30 @@ import img6 from "./assets/g6.jpg";
 import img7 from "./assets/g7.jpg";
 import img8 from "./assets/g8.jpg";
 import img9 from "./assets/g9.jpg";
+import img10 from "./assets/g10.jpg";
+import img11 from "./assets/g11.jpg";
 
-// ---- Split so we can read lang inside the providers cleanly ----
 function AppContent() {
   const { lang } = useI18n();
   const isAr = lang === "ar";
 
-  // Keep alt keys consistent for the Carousel component
   const gallery = [
-    { src: img1, alt_en: "Workshop bay", alt_ar: "منطقة العمل في الورشة" },
-    { src: img2, alt_en: "On-site repair", alt_ar: "تصليح موقعي" },
-    { src: img3, alt_en: "Fleet check", alt_ar: "فحص أسطول" },
-    { src: img4, alt_en: "Parts inventory", alt_ar: "مخزون قطع الغيار" },
-    { src: img5, alt_en: "Truck painting", alt_ar: "دهان الشاحنات" },
-    { src: img6, alt_en: "Preventive maintenance", alt_ar: "صيانة وقائية" },
-    { src: img7, alt_en: "Engine repair", alt_ar: "إصلاح المحرك" },
-    { src: img8, alt_en: "Vehicle inspection", alt_ar: "فحص المركبة" },
-    {
-      src: img9,
-      alt_en: "Cooling system service",
-      alt_ar: "خدمة نظام التبريد",
-    },
+    { src: img1 },
+    { src: img2 },
+    { src: img3 },
+    { src: img4 },
+    { src: img5 },
+    { src: img6 },
+    { src: img7 },
+    { src: img8 },
+    { src: img9 },
+    { src: img10 },
+    { src: img11 },
   ];
 
   return (
     <ThemeProvider theme={muiTheme}>
       <CssBaseline />
-      {/* Flip document direction when Arabic is active */}
       <Box
         sx={{
           minHeight: "100vh",

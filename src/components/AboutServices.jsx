@@ -57,7 +57,7 @@ export default function AboutServices() {
       component="section"
       id="about"
       dir={isAr ? "rtl" : "ltr"}
-      sx={{ py: { xs: 4, md: 5 }, direction: isAr ? "rtl" : "ltr" }}
+      sx={{ direction: isAr ? "rtl" : "ltr" }}
     >
       <Container maxWidth="xl">
         <Divider sx={{ my: { xs: 4, md: 5 }, background: "rgba(255,255,255,.3)", height: 2 }} />

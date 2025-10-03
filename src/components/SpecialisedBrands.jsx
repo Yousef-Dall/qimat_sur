@@ -72,7 +72,6 @@ export default function SpecialisedBrands() {
       sx={{
         background: "transparent",
         color: "#fff",
-        py: "8px",
         px: "16px",
         pt: "28px",
         direction: isAr ? "rtl" : "ltr",

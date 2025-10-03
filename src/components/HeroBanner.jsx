@@ -40,8 +40,8 @@ export default function HeroBanner() {
         position: "relative",
         background: "transparent",
         color: "#fff",
-        minHeight: { xs: "78vh", md: "clamp(520px, 62vh, 720px)" },
-        height: { xs: "86vh", md: "75vh" },
+        minHeight: { md: "clamp(520px, 62vh, 720px)" },
+        height: { xs: "auto", md: "75vh" },
         overflow: "hidden",
       }}
     >
@@ -66,14 +66,14 @@ export default function HeroBanner() {
           position: "relative",
           maxWidth: 1280,
           m: "0 auto",
-          minHeight: { xs: "72vh", md: "62vh" },
-          height: { xs: "72vh", md: "clamp(520px, 62vh, 720px)" },
+          minHeight: { xs: "auto", md: "62vh" },
+          height: { xs: "auto", md: "clamp(520px, 62vh, 720px)" },
           display: { xs: "grid", md: "block" },
           gridAutoFlow: { xs: "row", md: "initial" },
           justifyItems: { xs: "center", md: "initial" },
           alignContent: { xs: "start", md: "initial" },
-          rowGap: { xs: 2, sm: 2.5 },
-          pt: { xs: 6, sm: 7 },
+          rowGap: { xs: 1, sm: 1.5 },
+          pt: { xs: 3.5, sm: 4, md: 0 },
         }}
       >
         <MotionBox
@@ -134,24 +134,23 @@ export default function HeroBanner() {
           transition={{
             duration: 0.6,
             ease: "easeOut",
-            ...(reduceMotion ? {} : { repeat: Infinity, repeatType: "loop", times: [0, .25, .5, .75, 1], repeatDelay: 2.5, duration: 6 }),
+            ...(reduceMotion
+              ? {}
+              : { repeat: Infinity, repeatType: "loop", times: [0, 0.25, 0.5, 0.75, 1], repeatDelay: 2.5, duration: 6 }),
           }}
           sx={{
             position: { xs: "relative", md: "absolute" },
             bottom: { xs: "auto", md: "20vh" },
             left: { xs: "auto", md: isAr ? 0 : "auto" },
             right: { xs: "auto", md: isAr ? "auto" : 0 },
-            transform: {
-              xs: isAr ? "scaleX(-1)" : "none",
-              md: isAr ? "scaleX(-1)" : "none",
-            },
+            transform: { xs: isAr ? "scaleX(-1)" : "none", md: isAr ? "scaleX(-1)" : "none" },
             width: { xs: "min(540px, 92vw)", sm: "min(640px, 92vw)", md: "58vw" },
             maxWidth: { xs: "none", md: 860 },
             zIndex: 1,
             filter: "drop-shadow(0 18px 24px rgba(0,0,0,0.35))",
             pointerEvents: "none",
             "& img": { width: "100%", height: "auto", objectFit: "contain" },
-            mt: { xs: 1, sm: 1.5, md: 0 },
+            mt: { xs: 0.5, sm: 1, md: 0 },
           }}
         >
           <img src={trucksPng} alt="" />
@@ -170,7 +169,7 @@ export default function HeroBanner() {
             maxWidth: { xs: "92vw", md: "min(520px, 42vw)" },
             lineHeight: 1.04,
             textShadow: "0 4px 14px rgba(0,0,0,0.45)",
-            mt: { xs: 0.5, sm: 1, md: 0 },
+            mt: { xs: 0, sm: 0.5, md: 0 },
           }}
         >
           <Box
@@ -215,8 +214,8 @@ export default function HeroBanner() {
             lineHeight: 1.35,
             textShadow: "0 4px 14px rgba(0,0,0,0.45)",
             mx: { xs: "auto", md: 0 },
-            mt: { xs: 1, sm: 1.25, md: 0 },
-            pb: { xs: 2, sm: 2.5, md: 0 },
+            mt: { xs: 0.75, sm: 1, md: 0 },
+            pb: { xs: 0, sm: 1.5, md: 0 },
           }}
         >
           {tagline}

@@ -102,7 +102,6 @@ export default function SiteFooter() {
       dir={isAr ? "rtl" : "ltr"}
       sx={{
         mt: 6,
-        py: 3,
         background: "linear-gradient(90deg, rgba(0,0,0,.20), rgba(0,0,0,.30))",
         borderTop: "1px solid rgba(255,255,255,.12)",
         marginTop: "0",

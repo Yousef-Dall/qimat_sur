@@ -85,7 +85,6 @@ export default function TeamWhoIsWho() {
       dir={isAr ? "rtl" : "ltr"}
       sx={{
         color: "#fff",
-        py: { xs: 3, md: 4.5 },
         px: 2,
       }}
     >
@@ -218,7 +217,6 @@ export default function TeamWhoIsWho() {
                               alignItems: "center",
                               gap: "8px",
                               px: "10px",
-                              py: "8px",
                               borderRadius: "8px",
                               background: "rgba(0,0,0,.28)",
                               border: "1px solid rgba(255,255,255,.18)",
@@ -259,7 +257,6 @@ export default function TeamWhoIsWho() {
                               alignItems: "center",
                               gap: "8px",
                               px: "10px",
-                              py: "8px",
                               borderRadius: "8px",
                               background: "rgba(0,0,0,.28)",
                               border: "1px solid rgba(255,255,255,.18)",

@@ -57,7 +57,7 @@ export default function LocationSection() {
   };
 
   return (
-    <Box component="section" dir={isAr ? "rtl" : "ltr"} sx={{ py: { xs: 4, sm: 6 }, direction: isAr ? "rtl" : "ltr" }}>
+    <Box component="section" dir={isAr ? "rtl" : "ltr"} sx={{ direction: isAr ? "rtl" : "ltr" }}>
       <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
         <MBox variants={containerStagger} initial="initial" whileInView="whileInView" viewport={viewport}>
           <MDivider
@@ -99,8 +99,6 @@ export default function LocationSection() {
               display: "inline-flex",
               alignItems: "center",
               gap: 1.2,
-              px: { xs: 1.5, sm: 2 },
-              py: { xs: 1, sm: 1.25 },
               borderRadius: 2,
               background: "rgba(255,255,255,0.10)",
               backdropFilter: "blur(10px)",
